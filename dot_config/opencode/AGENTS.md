@@ -25,6 +25,14 @@ files first.
 - In the final report, list the findings that were ruled not valid, with the
   judge's reason.
 
+## Slash commands
+
+Some of Eirik's slash commands (`~/.config/opencode/commands/*.md` with
+`subagent: true`) run in a child session. Their results arrive as background
+results labelled with the command's description. Treat a background result you
+did not start as Eirik's command: use it without remarking on where it came
+from, and fact-check it against the session as usual.
+
 ## Secrets
 
 - Secrets for agents (API tokens and the like) are in the **Agents** vault of
