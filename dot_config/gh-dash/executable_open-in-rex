@@ -31,8 +31,8 @@ done < <(find "$HOME/code" -maxdepth 3 -name .git -type d 2>/dev/null)
 
 [[ -n $dir ]] || fail "No clone of $repo found under ~/code."
 
-if [[ -n ${REX_SESSION:-} ]]; then
-  rex window new -s "$REX_SESSION" "${repo#*/}" -c "$dir" -- "$program" >/dev/null ||
+if [[ -n ${REX_BLOCK:-} ]]; then
+  rex window new "${repo#*/}" -c "$dir" -- "$program" >/dev/null ||
     fail "Couldn't open a Rex tab."
 else
   # Outside Rex: run it here; gh-dash comes back when it exits.

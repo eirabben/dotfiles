@@ -3,8 +3,8 @@
 #################################################
 
 fish_add_path -g /opt/homebrew/bin /opt/homebrew/sbin "$HOME/.composer/vendor/bin" "$HOME/.cargo/bin" "$HOME/.local/bin" /usr/local/bin /usr/local/sbin "$HOME/Code/Repos/devbox"
-# Rex CLI ships inside the app bundle (fish_add_path skips it if Rex isn't installed).
-fish_add_path -g "/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
+# Rex CLI ships with the Rex server (fish_add_path skips it if Rex isn't installed).
+fish_add_path -g "$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS"
 
 #################################################
 # Customization
@@ -168,16 +168,17 @@ function project --description "Lay out the current Rex session for a project: n
         end
     end
 
-    if not set -q REX_SESSION REX_BLOCK
+    # Rex finds the session from REX_BLOCK, so commands act on the current session.
+    if not set -q REX_BLOCK
         echo "project: run this inside Rex" >&2
         return 1
     end
 
     # Tabs 2 and 3 open in the background, so this tab keeps focus and becomes nvim.
-    rex window new -s $REX_SESSION -c $dir --focus=false -- lazygit >/dev/null
+    rex window new -c $dir --focus=false -- lazygit >/dev/null
     or return 1
-    set -l opencode (rex window new -s $REX_SESSION -c $dir --focus=false --json -- opencode | jq -r '.block_ids[0]')
-    and rex split -s $REX_SESSION -b $opencode --split=right --ratio 25 -c $dir --focus=false >/dev/null
+    set -l opencode (rex window new -c $dir --focus=false --json -- opencode | jq -r '.block_ids[0]')
+    and rex split -b $opencode --split=right --ratio 25 -c $dir --focus=false >/dev/null
     or return 1
 
     cd $dir

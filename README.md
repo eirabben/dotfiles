@@ -12,7 +12,7 @@ Targets Apple Silicon (`/opt/homebrew`).
 - **Git**
 
 Package installation is driven by the [`Brewfile`](Brewfile). Rex is in beta and
-not on Homebrew: install `Rex Beta.app` by hand.
+not on Homebrew: install `Rex.app` by hand.
 
 ## New machine setup
 
