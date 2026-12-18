@@ -105,6 +105,18 @@ packages with `brew bundle remove` and `brew uninstall`.
 Configs that used to be managed are listed in [`.chezmoiremove`](.chezmoiremove),
 so `chezmoi apply` deletes them from `~`.
 
+### Neovim plugin versions
+
+`lazy-lock.json` records the plugin revisions shared by both Macs. Topgrade's
+`vim` step is disabled for both Vim and Neovim so `up` leaves plugins alone.
+
+- **Update on one Mac:** run `:Lazy update`, restart Neovim and test the
+  changes. Then run `chezmoi re-add ~/.config/nvim/lazy-lock.json` and review
+  and commit `dot_config/nvim/lazy-lock.json` in the dotfiles repo.
+- **Restore on the other Mac:** after pulling and applying the dotfiles, run
+  `:Lazy restore` and restart Neovim. Applying the lockfile alone doesn't
+  change existing plugin checkouts.
+
 ## Cheatsheet
 
 ### Moving around
