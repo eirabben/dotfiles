@@ -4,7 +4,7 @@ fish_add_path -g "$HOME/Library/Application Support/com.superlogical.rex/RexServ
 
 set -gx EDITOR nvim
 
-# Many tools (e.g. superfile, lazygit) default to ~/Library/Application Support
+# Many tools (e.g. lazygit) default to ~/Library/Application Support
 # on macOS unless XDG_CONFIG_HOME is set. Point them at the chezmoi-managed ~/.config.
 set -gx XDG_CONFIG_HOME "$HOME/.config"
 

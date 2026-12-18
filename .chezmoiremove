@@ -11,6 +11,11 @@
 .config/nvim/lua/plugins/smart-splits.lua
 .config/nvim/lua/plugins/sidekick.lua
 
+# Superfile (replaced by Yazi). Leave any user themes in place.
+.config/superfile/config.toml
+.config/superfile/hotkeys.toml
+.config/fish/functions/spf.fish
+
 # fisher and fzf.fish (run `fisher remove patrickf1/fzf.fish` first)
 .config/fish/fish_plugins
 

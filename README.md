@@ -132,7 +132,6 @@ so `chezmoi apply` deletes them from `~`.
 | `Ctrl t` / `Alt c` | fzf: insert file / cd into directory |
 | `fe` | Fuzzy-find files and open in nvim |
 | `y` | yazi file manager; `cd`s to where you quit |
-| `spf` | superfile file manager; quit with `Q` to `cd` to where you are |
 
 ### Rex
 
@@ -188,10 +187,7 @@ Other tools: `gh dash` for a dashboard of your GitHub PRs and issues
 on a PR or issue, `Ctrl g` opens the repo's clone under `~/code` in lazygit in a
 new Rex tab, `Ctrl e` in nvim),
 `tldr <cmd>` for quick examples, `dust` for disk usage per
-folder, `duf` for disk overview, `spf` for superfile (vim-style keys: `j/k` move,
-`enter` open, `-` parent folder, `y/x/p` copy/cut/paste, `d` delete, `a` new,
-`r` rename, `z` zoxide, `/` search, `q` close panel, `Q` quit and cd, `ctrl+c` quit,
-`?` help).
+folder, `duf` for disk overview, `y` for Yazi.
 
 Git diffs, `git log -p` and lazygit use [delta](https://github.com/dandavison/delta)
 (`n`/`N` jumps between files in the pager). In lazygit, `|` switches to
