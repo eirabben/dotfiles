@@ -1,6 +1,7 @@
 AGENTS.md
 Brewfile
 Brewfile.*
+justfile
 README.md
 TODO.md
 script/
