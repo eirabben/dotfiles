@@ -12,7 +12,7 @@ Address the review feedback on a pull request in the current repository. Usually
 - Use `gh` with the active account. Do not switch accounts.
 - **Never post anything to GitHub without the user's confirmation**: no replies, no PR comments, no resolving threads, no review requests. Draft first, show the draft, ask, then post exactly what was confirmed.
 - Do not commit, push, rebase, pull, stash or switch branches without asking.
-- **Ask the user when you need input**, before or during the work, using the question tool. Ask when a comment:
+- **Ask the user when you need input**, using a question tool if available. Ask when a comment:
   - needs a design or product decision, or has several reasonable fixes with different trade-offs;
   - is unclear, or you are unsure what the reviewer means;
   - contradicts another comment, the project's rules or the PR's goal;
@@ -84,14 +84,14 @@ Make a numbered list of every feedback item, each with: who asked, where (file a
 - **Answer only**: a question to the user as the author, no code change.
 - **Already done**: the current code already handles it; say where.
 
-Show the list. If any item is **Needs you**, ask about those with the question tool before starting on them. Start on the clear fixes in the meantime only if they do not depend on the answers.
+Show the list. Ask about **Needs you** items before starting on them. Start on the clear fixes in the meantime only if they do not depend on the answers.
 
 ## 4. Fix
 
 - Follow the project's instructions (`AGENTS.md`, `CLAUDE.md`) for code style, conventions and which checks to run on touched files (linters, static analysis, formatters, related tests). Run them and fix what they report.
 - Keep each fix to what the comment asks. If a fix needs more than that, ask first (see Ground rules).
 - Keep track of which files and changes belong to which feedback item; the replies need it.
-- Before reporting the work as done, follow the user's global rules for checking work (proof by command output; the critic and judge review loop for anything larger than a small edit).
+- Verify the fixes and follow the applicable project or global review instructions.
 
 ## 5. Commit and push (ask)
 
@@ -106,7 +106,7 @@ Draft one reply per handled item:
 
 Write the replies in the language the reviewer used, short and factual: what changed and where, or why it was not changed. Refer to the commit (short SHA) once it is pushed; a reply saying "fixed" before the fix is on GitHub confuses the reviewer, so normally post after pushing. Do not claim anything you did not do.
 
-Show all drafts together, numbered, with where each one goes. Ask with the question tool: post all, post some (which), edit, or do not post. Post only what the user confirmed, with the text they confirmed.
+Show all drafts together, numbered, with where each one goes. Ask whether to post all, post some (which), edit, or skip posting. Post only what the user confirmed, with the text they confirmed.
 
 Commands (run only after confirmation). Each command must work on its own: do not rely on shell variables from earlier steps, since every shell call starts fresh. `{owner}/{repo}` is filled in by `gh` from the current folder's repository; check that it matches the PR URL from step 1 before posting.
 

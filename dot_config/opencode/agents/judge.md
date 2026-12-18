@@ -1,8 +1,6 @@
 ---
-description: Decides which criticisms of a piece of work are valid. Read-only. Launch once, after the critics, with the goal, the result and all their findings.
+description: Evaluates critic findings for /challenge or projects that explicitly require multi-agent review. Read-only.
 mode: subagent
-# A different model family than the main session, so the verdict is independent.
-model: github-copilot/gpt-6.1-sol#high
 permissions:
   - action: edit
     resource: "*"

@@ -1,7 +1,6 @@
 ---
-description: Tries to prove a piece of finished work wrong. Read-only. Launch two or three in parallel, each with a different angle, before reporting work as done.
+description: Read-only critic for /challenge or projects that explicitly require multi-agent review.
 mode: subagent
-model: github-copilot/claude-sonnet-5.5
 permissions:
   - action: edit
     resource: "*"

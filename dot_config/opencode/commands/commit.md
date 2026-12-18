@@ -1,7 +1,6 @@
 ---
-description: Write a commit message for the current changes (Haiku)
+description: Write a commit message for the current changes
 agent: general
-model: github-copilot/claude-haiku-5.5
 subagent: true
 ---
 

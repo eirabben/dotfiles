@@ -1,7 +1,6 @@
 ---
-description: Check the project for outdated dependencies (Haiku)
+description: Check the project for outdated dependencies
 agent: general
-model: github-copilot/claude-haiku-5.5
 subagent: true
 ---
 

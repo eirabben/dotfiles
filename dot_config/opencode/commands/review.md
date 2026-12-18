@@ -1,5 +1,5 @@
 ---
-description: Second-opinion code review of the current branch (GPT-6.1 Sol)
+description: Independent code review of the current branch
 agent: reviewer
 subagent: true
 ---

@@ -19,3 +19,13 @@
 
 # opencode secrets moved to `opencode service set env`
 .config/opencode/agent-secrets.env
+
+# Project-local OpenCode commands and skill
+.config/opencode/commands/changelog.md
+.config/opencode/commands/test-instructions.md
+.config/opencode/skills/pr-changelog/SKILL.md
+
+# Managed workflows moved to ~/.agents/skills
+.config/opencode/skills/fix-merge-conflicts/SKILL.md
+.config/opencode/skills/fix-pr-review/SKILL.md
+.config/opencode/skills/pr-status/SKILL.md

@@ -1,7 +1,6 @@
 ---
-description: Write a client handover summary for the current branch (Sonnet)
+description: Write a client handover summary for the current branch
 agent: general
-model: github-copilot/claude-sonnet-5.5
 subagent: true
 ---
 

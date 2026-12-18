@@ -1,37 +1,27 @@
 # Global instructions
 
-## Eirik's repos
+## Coding
 
-Two repos describe the setup you are working in. They apply in every project.
+- Follow the project's conventions and keep changes focused on the request.
+- Run relevant tests or checks. Report what passed, what failed, and anything
+  you couldn't verify.
 
-- `~/.local/share/chezmoi` (dotfiles): how this Mac and you are set up. These
-  instructions, the Opencode config, SSH and the shell come from there. Change
-  the source there, never the generated files in `~`.
-- `~/Code/Repos/homelab`: Eirik's servers (`homeserver`, `vps`), what runs on
-  them, the decisions made and the roadmap. Read its `AGENTS.md` before you
-  touch either server from any project; its rules apply everywhere.
+## Review
 
-When Eirik asks for advice on tools, setup or workflow, read both `AGENTS.md`
-files first.
+- For substantial code changes, ask one independent `reviewer` to inspect the
+  diff against the request before finishing. Include the verification results.
+  Skip routine edits and unchanged work already reviewed. If the project has
+  its own review process, use that instead.
+- Ask for actionable bugs, regressions, unnecessary complexity and missing
+  tests. Check findings against the code, fix confirmed issues and rerun
+  relevant checks.
 
-## Checking work
+## Environment
 
-- Never judge your own work. Proof is command output or a test. Saying that
-  something works is not proof.
-- Before reporting anything larger than a small edit as done, run the review
-  loop: three `critic` subagents (angles: facts, goal, safety), then one
-  `judge` with their findings. Fix what the judge rules valid. `/challenge`
-  does the same on request.
-- In the final report, list the findings that were ruled not valid, with the
-  judge's reason.
-
-## Slash commands
-
-Some of Eirik's slash commands (`~/.config/opencode/commands/*.md` with
-`subagent: true`) run in a child session. Their results arrive as background
-results labelled with the command's description. Treat a background result you
-did not start as Eirik's command: use it without remarking on where it came
-from, and fact-check it against the session as usual.
+- Edit chezmoi-managed dotfiles in `~/.local/share/chezmoi`. Never edit the
+  generated copies in `~` directly.
+- Before accessing `homeserver` or `vps` from any project, read and follow
+  `~/Code/Repos/homelab/AGENTS.md`.
 
 ## Secrets
 

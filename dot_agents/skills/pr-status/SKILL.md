@@ -91,6 +91,6 @@ Then, for each PR that needs work, a few lines with the details: the reviewer's 
 
 End with the next step for each PR that needs work:
 
-- Review feedback: run `/pr-fix <number>` (the `fix-pr-review` skill).
-- Merge conflicts or behind base: rebase on the base branch (`git fetch && git rebase origin/<base>`), then `/conflicts` if it stops on conflicts. Only suggest this; do not run it.
+- Review feedback: suggest the `fix-pr-review` skill (`/pr-fix <number>` in OpenCode).
+- Merge conflicts or behind base: suggest updating from the base branch per project conventions, then using `fix-merge-conflicts` (`/conflicts` in OpenCode) if needed. Do not run it.
 - Failing checks: name the failed step and offer to look into it.
