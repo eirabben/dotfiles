@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# check invokes the diagnostic functions by name.
+# shellcheck disable=SC2329
 set -euo pipefail
 
 machine=$(chezmoi execute-template '{{ .machine }}')

@@ -76,7 +76,8 @@ not on Homebrew: install `Rex.app` by hand.
 ## Day-to-day
 
 From the dotfiles repo, run `just check` to validate Bash and Fish syntax,
-render the current chezmoi profile and parse its Git config and Bash hooks.
+render the current chezmoi profile and parse its Git config. It also runs
+ShellCheck on the Bash scripts and rendered installation hooks.
 Run `just doctor` to check the login shell, installed packages, GitHub CLI
 authentication (contacts github.com), Rex CLI and Git signing settings.
 Pending chezmoi changes are informational. Neither command applies changes,
