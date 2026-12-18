@@ -19,7 +19,14 @@ not on Homebrew: install `Rex.app` by hand.
 1. **Install Homebrew** (or run [`script/install_brew.sh`](script/install_brew.sh)):
 
    ```sh
-   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh) &&
+     test -n "$installer" && /bin/bash -c "$installer"
+   ```
+
+   Once installation succeeds, put Homebrew on `PATH` in the current Zsh or Bash session:
+
+   ```sh
+   eval "$(/opt/homebrew/bin/brew shellenv)"
    ```
 
 2. **Set up 1Password.** Install the app and the CLI:
@@ -59,6 +66,7 @@ not on Homebrew: install `Rex.app` by hand.
    run automatically):
 
    ```sh
+   cd "$(chezmoi source-path)"
    ./script/change_shell.sh          # make fish the default shell
    ./script/set_computer_name.sh     # set the machine's hostname
    ```
@@ -151,7 +159,7 @@ Fish abbreviations expand inline when you press space. Run `abbr` to list all.
 
 Other tools: `gh dash` for a dashboard of your GitHub PRs and issues
 ([gh-dash](https://www.gh-dash.dev); gh extensions are listed in
-[`.chezmoiscripts/run_onchange_after_gh-extensions.sh`](.chezmoiscripts/run_onchange_after_gh-extensions.sh);
+[`.chezmoiscripts/run_after_gh-extensions.sh.tmpl`](.chezmoiscripts/run_after_gh-extensions.sh.tmpl);
 on a PR or issue, `Ctrl g` opens the repo's clone under `~/code` in lazygit in a
 new Rex tab, `Ctrl e` in nvim),
 `tldr <cmd>` for quick examples, `dust` for disk usage per

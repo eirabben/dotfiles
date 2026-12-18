@@ -1,0 +1,28 @@
+{{- /* Render nothing when installed. Missing extensions retry on the next apply,
+       even if the previous apply ran before gh auth login. Topgrade handles updates. */ -}}
+{{- $data := env "XDG_DATA_HOME" | default (joinPath .chezmoi.homeDir ".local/share") -}}
+{{- $dir := joinPath $data "gh/extensions/gh-dash" -}}
+{{- $binary := stat (joinPath $dir "gh-dash") -}}
+{{- $manifest := stat (joinPath $dir "manifest.yml") -}}
+{{- if not (and $binary (gt $binary.size 0) $manifest (gt $manifest.size 0)) -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+{{ if stat $dir -}}
+echo "Incomplete or nonstandard installation in ${XDG_DATA_HOME:-$HOME/.local/share}/gh/extensions/gh-dash." >&2
+echo 'Inspect it, move it aside if appropriate, then retry chezmoi apply.' >&2
+exit 1
+{{ else -}}
+if ! command -v gh >/dev/null 2>&1; then
+	echo "gh-dash pending: install gh from the Brewfile, then retry chezmoi apply." >&2
+	exit 0
+fi
+
+if ! gh auth status --active --hostname github.com >/dev/null 2>&1; then
+	echo "gh-dash pending: run 'gh auth login --hostname github.com', then retry chezmoi apply." >&2
+	exit 0
+fi
+
+gh extension install dlvhdr/gh-dash
+{{ end -}}
+{{ end -}}

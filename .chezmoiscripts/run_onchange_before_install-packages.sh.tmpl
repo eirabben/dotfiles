@@ -13,9 +13,10 @@
 set -euo pipefail
 
 if ! command -v brew >/dev/null 2>&1; then
-	echo "Homebrew not found — skipping brew bundle."
-	echo "Install it first with script/install_brew.sh, then run 'chezmoi apply' again."
-	exit 0
+	# A successful exit would mark this run_onchange hook as complete.
+	echo 'Homebrew is required. Install it with script/install_brew.sh from the dotfiles repo if needed.' >&2
+	echo 'Make sure /opt/homebrew/bin is on PATH, then retry chezmoi apply.' >&2
+	exit 1
 fi
 
 # The Brewfiles are embedded here so this script's content changes with them.
@@ -36,6 +37,7 @@ while read -r tap; do
 	[ -n "$tap" ] && brew trust "$tap"
 done < <(printf '%s\n' "$BREWFILE" | sed -n "s/^tap ['\"]\([^'\"]*\)['\"].*/\1/p")
 
-echo "Brewfile changed — running brew bundle..."
+echo "Checking for missing Homebrew packages..."
 
-printf '%s\n' "$BREWFILE" | brew bundle --file=/dev/stdin
+# Leave routine upgrades to Topgrade.
+printf '%s\n' "$BREWFILE" | brew bundle --no-upgrade --file=/dev/stdin
