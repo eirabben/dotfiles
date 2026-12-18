@@ -189,6 +189,10 @@ new Rex tab, `Ctrl e` in nvim),
 `tldr <cmd>` for quick examples, `dust` for disk usage per
 folder, `duf` for disk overview, `y` for Yazi.
 
+Use `xh` for HTTP and `xhs` for HTTPS in place of HTTPie's `http` and `https`.
+For example, `xh :3000/api page==2` queries a local API. Add `--curl` to
+print the equivalent curl command. HTTP errors give a nonzero exit by default.
+
 Git diffs, `git log -p` and lazygit use [delta](https://github.com/dandavison/delta)
 (`n`/`N` jumps between files in the pager). In lazygit, `|` switches to
 [difftastic](https://difftastic.wilfred.me.uk), which compares syntax instead of lines.

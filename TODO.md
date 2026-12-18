@@ -31,6 +31,6 @@
       Rex at the edge of its splits.
 - [ ] **Rex on the homeserver:** run the Rex server there and add it with
       `rex.host{}` in `init.lua`, reached over Tailscale.
-- [ ] **Unused tools:** httpie, htmlq, visidata, duf, dust, tealdeer, btop and
-      topgrade never show up in shell history; try them or drop them. Swap httpie
-      for `xh` if keeping an HTTP client. `font-fira-code-nerd-font` isn't used.
+- [ ] **Unused tools:** htmlq, visidata, duf, dust, tealdeer, btop and
+      topgrade never show up in shell history; try them or drop them.
+      `font-fira-code-nerd-font` isn't used.
