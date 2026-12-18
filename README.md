@@ -11,8 +11,8 @@ Targets Apple Silicon (`/opt/homebrew`).
 - **Ghostty** — fallback terminal
 - **Git**
 
-Package installation is driven by the [`Brewfile`](Brewfile). Rex is in beta and
-not on Homebrew: install `Rex.app` by hand.
+Package installation is driven by the [`Brewfile`](Brewfile), including Rex
+and its CLI (`rex-app`).
 
 ## New machine setup
 
@@ -135,6 +135,11 @@ so `chezmoi apply` deletes them from `~`.
 | `spf` | superfile file manager; quit with `Q` to `cd` to where you are |
 
 ### Rex
+
+On a Mac with a manually installed `/Applications/Rex.app`, run
+`brew install --cask --adopt rex-app` before the first `chezmoi apply` with
+this cask. Homebrew only adopts an identical app. If it refuses, check the
+installed and cask versions before proceeding. Fresh installs need no migration.
 
 Configured in [`dot_config/rex/init.lua`](dot_config/rex/init.lua). After
 `chezmoi apply`, run `rex config reload`. Tabs show opencode's state
