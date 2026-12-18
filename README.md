@@ -185,7 +185,8 @@ Other tools: `gh dash` for a dashboard of your GitHub PRs and issues
 ([gh-dash](https://www.gh-dash.dev); gh extensions are listed in
 [`.chezmoiscripts/run_after_gh-extensions.sh.tmpl`](.chezmoiscripts/run_after_gh-extensions.sh.tmpl);
 on a PR or issue, `Ctrl g` opens the repo's clone under `~/code` in lazygit in a
-new Rex tab, `Ctrl e` in nvim),
+new Rex tab, `Ctrl e` in nvim; if no clone is found, a single matching linked
+worktree is used. For multiple worktrees, use `project <path>`),
 `tldr <cmd>` for quick examples, `dust` for disk usage per
 folder, `duf` for disk overview, `y` for Yazi.
 

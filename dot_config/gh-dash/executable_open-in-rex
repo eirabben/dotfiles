@@ -21,15 +21,29 @@ normalize() {
 
 want=$(normalize "$repo")
 dir=
-while IFS= read -r gitdir; do
+worktrees=()
+while IFS= read -r -d '' gitdir; do
   candidate=${gitdir%/.git}
-  if [[ $(normalize "$(git -C "$candidate" remote get-url origin 2>/dev/null)") == "$want" ]]; then
+  [[ $(normalize "$(git -C "$candidate" remote get-url origin 2>/dev/null)") == "$want" ]] || continue
+  if [[ -d $gitdir ]]; then
     dir=$candidate
     break
   fi
-done < <(find "$HOME/code" -maxdepth 3 -name .git -type d 2>/dev/null)
+  # Submodules also use .git files, but only linked worktrees share a common dir.
+  git_path=$(git -C "$candidate" rev-parse --absolute-git-dir) || continue
+  common=$(git -C "$candidate" rev-parse --path-format=absolute --git-common-dir) || continue
+  if [[ $git_path != "$common" ]]; then
+    worktrees+=("$candidate")
+  fi
+done < <(find "$HOME/code" -maxdepth 3 -name .git -prune \( -type d -o -type f \) -print0 2>/dev/null)
 
-[[ -n $dir ]] || fail "No clone of $repo found under ~/code."
+if [[ -z $dir ]]; then
+  case ${#worktrees[@]} in
+    0) fail "No clone or linked worktree of $repo found under ~/code." ;;
+    1) dir=${worktrees[0]} ;;
+    *) printf '%s\n' "${worktrees[@]}" >&2; fail "Multiple worktrees for $repo. Use project with a path." ;;
+  esac
+fi
 
 if [[ -n ${REX_BLOCK:-} ]]; then
   rex window new "${repo#*/}" -c "$dir" -- "$program" >/dev/null ||
