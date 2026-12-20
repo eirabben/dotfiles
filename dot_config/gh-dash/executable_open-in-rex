@@ -41,7 +41,7 @@ if [[ -z $dir ]]; then
   case ${#worktrees[@]} in
     0) fail "No clone or linked worktree of $repo found under ~/code." ;;
     1) dir=${worktrees[0]} ;;
-    *) printf '%s\n' "${worktrees[@]}" >&2; fail "Multiple worktrees for $repo. Use project with a path." ;;
+    *) printf '%s\n' "${worktrees[@]}" >&2; fail "Multiple worktrees for $repo. Use project <name> <path>." ;;
   esac
 fi
 

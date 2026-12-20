@@ -126,7 +126,8 @@ so `chezmoi apply` deletes them from `~`.
 | `Alt h/j/k/l` | Move between Rex panes (left/right moves to the next tab at the edge) |
 | `Ctrl h/j/k/l` | Move between nvim splits |
 | `project` | Set up the current Rex session for the current folder: nvim here, lazygit in tab 2, opencode and a shell side by side (3/4 and 1/4) in tab 3 |
-| `project <path>` | Same for a folder path, or a zoxide query like `project dotfiles` |
+| `project <name>` | Rename the current Rex session and launch the same tools in the current folder |
+| `project <name> <directory>` | Create and select a new Rex session with that layout, e.g. `project notes ~/Code/Sites/notes-os` |
 | `cd <query>` / `cdi` | zoxide jump / interactive picker |
 | `Ctrl r` | Search history (atuin) |
 | `Ctrl t` / `Alt c` | fzf: insert file / cd into directory |
@@ -186,7 +187,7 @@ Other tools: `gh dash` for a dashboard of your GitHub PRs and issues
 [`.chezmoiscripts/run_after_gh-extensions.sh.tmpl`](.chezmoiscripts/run_after_gh-extensions.sh.tmpl);
 on a PR or issue, `Ctrl g` opens the repo's clone under `~/code` in lazygit in a
 new Rex tab, `Ctrl e` in nvim; if no clone is found, a single matching linked
-worktree is used. For multiple worktrees, use `project <path>`),
+worktree is used. For multiple worktrees, use `project <name> <path>`),
 `tldr <cmd>` for quick examples, `dust` for disk usage per
 folder, `duf` for disk overview, `y` for Yazi.
 
