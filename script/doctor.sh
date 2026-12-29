@@ -36,8 +36,11 @@ packages() {
 signing() {
 	[[ $(git config --bool commit.gpgsign) == true &&
 		$(git config gpg.format) == ssh &&
-		-f $(git config --path user.signingkey) &&
-		-x $(git config --path gpg.ssh.program) ]]
+		-f $(git config --path user.signingkey) ]] || return 1
+	# With no program set, git signs with ssh-keygen and this Mac's own key.
+	local program
+	program=$(git config --path gpg.ssh.program) || return 0
+	[[ -x $program ]]
 }
 
 github() {
@@ -49,6 +52,10 @@ check 'Brewfile dependencies installed' packages
 check 'GitHub CLI authenticated on github.com' github
 check 'Rex CLI on PATH' test -n "$(type -P rex)"
 check 'Git SSH signing configured' signing
+
+if [[ $(git config --path user.signingkey) != "$HOME/.ssh/signing" ]]; then
+	echo 'INFO  Commits are signed through 1Password. See script/create_signing_key.sh'
+fi
 
 pending=$(chezmoi -S "$PWD" status)
 if [[ -n $pending ]]; then

@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+
+# Give Claude Code the same global instructions and skills as opencode, by
+# linking to the deployed copies. Existing files are never replaced.
+set -euo pipefail
+
+instructions={{ joinPath .chezmoi.homeDir ".config/opencode/AGENTS.md" | quote }}
+skills={{ joinPath .chezmoi.homeDir ".agents/skills" | quote }}
+
+link() {
+	local source=$1 target=$2
+	if [[ -L $target && $(readlink "$target") == "$source" ]]; then
+		return 0
+	elif [[ -e $target || -L $target ]]; then
+		echo "Skipped $target: something else is already there." >&2
+	else
+		ln -s "$source" "$target"
+	fi
+}
+
+for dir in "$HOME/.claude" "$HOME/.claude-personal"; do
+	# The second login only exists on some Macs.
+	[[ $dir == "$HOME/.claude" || -d $dir ]] || continue
+	mkdir -p "$dir/rules" "$dir/skills"
+	link "$instructions" "$dir/rules/global.md"
+
+	for skill in "$skills"/*/; do
+		skill=${skill%/}
+		# Would shadow Claude Code's built-in /code-review.
+		[[ ${skill##*/} == code-review ]] && continue
+		[[ -f $skill/SKILL.md ]] && link "$skill" "$dir/skills/${skill##*/}"
+	done
+
+	# Drop our links to skills that no longer exist.
+	for target in "$dir/skills"/*; do
+		if [[ -L $target && ! -e $target && $(readlink "$target") == "$skills"/* ]]; then
+			rm "$target"
+		fi
+	done
+done

@@ -1,1 +1,5 @@
 {{ .gitEmail }} namespaces="git" {{ include "private_dot_ssh/personal.pub" | trim }}
+{{- $signing := joinPath .chezmoi.homeDir ".ssh/signing.pub" }}
+{{- if stat $signing }}
+{{ .gitEmail }} namespaces="git" {{ include $signing | trim }}
+{{- end }}

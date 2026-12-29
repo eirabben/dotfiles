@@ -8,8 +8,8 @@
 
 ## Review
 
-- For substantial code changes, ask one independent `reviewer` to inspect the
-  diff against the request before finishing. Include the verification results.
+- For substantial code changes, ask one independent `reviewer` (in Claude Code,
+  a fresh general-purpose subagent) to inspect the diff against the request before finishing. Include the verification results.
   Skip routine edits and unchanged work already reviewed. If the project has
   its own review process, use that instead.
 - Ask for actionable bugs, regressions, unnecessary complexity and missing

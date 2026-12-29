@@ -40,6 +40,7 @@ brew 'zoxide'
 
 cask '1password'
 cask '1password-cli'
+cask 'claude'
 cask 'claude-code'
 cask 'discord'
 cask 'ghostty'
