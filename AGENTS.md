@@ -30,7 +30,7 @@ source, use `chezmoi re-add` — do not hand-copy.
 - `dot_config/` → `~/.config/`. `dot_foo` → `~/.foo`.
 - `*.tmpl` files are Go-templated at apply time. Templated files here:
   `dot_config/git/config.tmpl`, `dot_config/git/allowed_signers.tmpl`,
-  `.chezmoi.toml.tmpl` and the brew hook.
+  `.chezmoi.toml.tmpl` and the hooks in `.chezmoiscripts/`.
 - Template vars (set once at `chezmoi init` via prompts, defined in
   `.chezmoi.toml.tmpl`): `.gitAuthorName`, `.gitEmail`,
   `.machine` (`personal` or `work`; gates per-machine apps and secrets).
@@ -47,6 +47,15 @@ source, use `chezmoi re-add` — do not hand-copy.
   `.chezmoiignore`.
 - Removing a managed config? Deleting it from the source leaves the deployed
   copy in `~`. Also list its target path in `.chezmoiremove`.
+
+## Claude Code
+
+Global instructions and skills have one source, shared with Opencode:
+`dot_config/opencode/AGENTS.md` and `dot_agents/skills/`.
+`.chezmoiscripts/run_after_link-claude-config.sh.tmpl` links them into
+`~/.claude/rules/` and `~/.claude/skills/` on every apply (and into
+`~/.claude-personal` where it exists). It never replaces existing files, and
+skips `code-review`, which would shadow Claude Code's built-in skill.
 
 ## Homebrew packages (non-obvious)
 

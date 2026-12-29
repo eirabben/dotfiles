@@ -91,13 +91,21 @@
 [user]
   name = {{ .gitAuthorName | quote }}
   email = {{ .gitEmail | quote }}
-  # The personal SSH key in 1Password, which signs every commit.
+{{- if stat (joinPath .chezmoi.homeDir ".ssh/signing") }}
+  # This Mac's own signing-only key (script/create_signing_key.sh). Needs no
+  # approval, so agents can commit unattended.
+  signingkey = ~/.ssh/signing
+{{- else }}
+  # Until this Mac has its own signing key: the personal SSH key in 1Password.
   signingkey = ~/.ssh/personal.pub
+{{- end }}
 
 [gpg]
   format = ssh
 [gpg "ssh"]
+{{- if not (stat (joinPath .chezmoi.homeDir ".ssh/signing")) }}
   program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+{{- end }}
   # Lets `git log --show-signature` verify our own signatures locally.
   allowedSignersFile = ~/.config/git/allowed_signers
 

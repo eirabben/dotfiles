@@ -40,15 +40,15 @@ and its CLI (`rex-app`).
    terminal needs **Full Disk Access** (for Rex: **Rex Server**), or the CLI
    can't see the app.
 
-   SSH logins and commit signing use the **Personal SSH key** item (Personal
-   vault), so there's no key to create. When 1Password offers to edit
+   SSH logins use the **Personal SSH key** item (Personal vault), so there's no
+   key to create for them. When 1Password offers to edit
    `~/.ssh/config`, decline; chezmoi manages it. To authorize the key on a new
    server, add `~/.ssh/personal.pub` to its `~/.ssh/authorized_keys`.
 
    On a work Mac, also sign in to the twoday account (`twoday.1password.eu`).
    Its Employee vault holds **Work SSH key** (work servers) and **Work GitHub
-   SSH key** (GitHub). All SSH goes through 1Password's agent; there are no
-   private keys in `~/.ssh`.
+   SSH key** (GitHub). All SSH goes through 1Password's agent. The only
+   private key in `~/.ssh` is the signing-only key from step 4.
 
 3. **Install chezmoi and apply this repo.** `chezmoi init` prompts for git
    name/email and whether this is a personal or work Mac, then applies:
@@ -69,7 +69,13 @@ and its CLI (`rex-app`).
    cd "$(chezmoi source-path)"
    ./script/change_shell.sh          # make fish the default shell
    ./script/set_computer_name.sh     # set the machine's hostname
+   ./script/create_signing_key.sh    # create this Mac's commit signing key
    ```
+
+   The signing key has no passphrase, so agents can commit without an approval in
+   1Password. Add the public key it prints to GitHub **as a signing key**, never
+   as an authentication key, then run `chezmoi apply`. Until then, commits are
+   signed through 1Password. If a Mac is lost, delete its key on GitHub.
 
    Then give opencode its secrets (see [Secrets for opencode](#secrets-for-opencode)).
 
