@@ -21,7 +21,19 @@
 - Edit chezmoi-managed dotfiles in `~/.local/share/chezmoi`. Never edit the
   generated copies in `~` directly.
 - Before accessing `homeserver` or `vps` from any project, read and follow
-  `~/Code/Repos/homelab/AGENTS.md`.
+  `~/Code/Repos/homelab/AGENTS.md`. If it isn't on this Mac, stop and tell Eirik.
+- Eirik uses agents on the Mac mini (`mac-mini`) from his phone and other
+  computers, so he may not be there to answer a 1Password or macOS prompt. If an
+  approval doesn't come, don't keep retrying or look for a way around it. Say
+  what you need and carry on with work that doesn't depend on it.
+
+## Git
+
+- Commits are signed automatically. A Mac with its own key in `~/.ssh/signing`
+  signs without an approval; without one, Git asks through 1Password.
+- Never turn signing off to get a commit through. If it fails, report the error.
+- Use `~/.ssh/signing` only for signing Git commits and tags. Never use it for
+  SSH logins or add it anywhere as an authentication key.
 
 ## Secrets
 
